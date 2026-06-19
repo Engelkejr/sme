@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SME Rio — Secretaria Municipal de Educação · Prefeitura do Rio de Janeiro</title>
+<meta name="description" content="Apostilas, investimentos e agenda da Secretaria Municipal de Educação do Rio de Janeiro — a maior rede de ensino municipal da América Latina.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --ink:        #102A43;
+    --ink-soft:   #3A4A63;
+    --paper:      #FAF5EA;
+    --paper-dim:  #F1E9D8;
+    --azul-rio:   #1F5FD1;
+    --azul-rio-d: #143E8C;
+    --sol:        #F2A93B;
+    --coral:      #FF6B57;
+    --line:       rgba(16,42,67,0.12);
+    --radius:     14px;
+    --maxw:       1180px;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Manrope',sans-serif;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{ background:var(--sol); color:var(--ink); }
+
+  h1,h2,h3{ font-family:'Fraunces',serif; font-weight:600; letter-spacing:-0.01em; line-height:1.05; }
+
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.72rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--azul-rio-d);
+    display:flex;
+    align-items:center;
+    gap:0.6rem;
+  }
+  .eyebrow::before{
+    content:"";
+    width:7px; height:7px;
+    background:var(--coral);
+    border-radius:50%;
+    display:inline-block;
+    flex-shrink:0;
+  }
+  .eyebrow.on-dark{ color:var(--sol); }
+
+  a{ color:inherit; }
+  img{ display:block; max-width:100%; }
+
+  .wrap{ max-width:var(--maxw); margin:0 auto; padding:0 6vw; }
+  section{ position:relative; }
+
+  /* ---------- visible-on-scroll ---------- */
+  .reveal{ opacity:0; transform:translateY(28px); transition:opacity .8s ease, transform .8s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  /* ===================== NAV ===================== */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    backdrop-filter:blur(14px) saturate(140%);
+    background:rgba(250,245,234,0.78);
+    border-bottom:1px solid var(--line);
+    transition:background .3s ease;
+  }
+  header.dark{ background:rgba(16,42,67,0.55); border-bottom:1px solid rgba(255,255,255,0.12); }
+  nav{
+    max-width:var(--maxw); margin:0 auto; padding:0.85rem 6vw;
+    display:flex; align-items:center; justify-content:space-between;
+    gap:1.5rem;
+  }
+  .brand{ display:flex; align-items:center; gap:0.7rem; text-decoration:none; }
+  .brand img{ width:34px; height:34px; }
+  .brand .word{ display:flex; flex-direction:column; line-height:1.05; }
+  .brand .word span:first-child{ font-family:'Fraunces',serif; font-weight:600; font-size:0.98rem; color:var(--ink); }
+  header.dark .brand .word span:first-child{ color:var(--paper); }
+  .brand .word span:last-child{ font-family:'IBM Plex Mono',monospace; font-size:0.62rem; letter-spacing:0.08em; color:var(--ink-soft); text-transform:uppercase; }
+  header.dark .brand .word span:last-child{ color:rgba(250,245,234,0.65); }
+
+  .navlinks{ display:flex; align-items:center; gap:2rem; }
+  .navlinks a{
+    font-size:0.88rem; font-weight:600; text-decoration:none;
+    color:var(--ink-soft); position:relative; padding:0.3rem 0;
+  }
+  header.dark .navlinks a{ color:rgba(250,245,234,0.82); }
+  .navlinks a::after{
+    content:""; position:absolute; left:0; bottom:0; height:2px; width:0%;
+    background:var(--coral); transition:width .25s ease;
+  }
+  .navlinks a:hover::after{ width:100%; }
+  .navcta{
+    font-family:'IBM Plex Mono',monospace; font-size:0.74rem; letter-spacing:0.04em;
+    background:var(--azul-rio); color:#fff; padding:0.55rem 1.1rem;
+    border-radius:30px; text-decoration:none; white-space:nowrap;
+    transition:background .2s ease, transform .2s ease;
+  }
+  .navcta:hover{ background:var(--azul-rio-d); transform:translateY(-1px); }
+  .navtoggle{ display:none; background:none; border:none; color:var(--ink); font-size:1.6rem; cursor:pointer; }
+
+  @media (max-width:880px){
+    .navlinks{ display:none; }
+    .navtoggle{ display:block; }
+  }
+
+  /* ===================== HERO ===================== */
+  #hero{
+    height:100vh; min-height:680px;
+    background:linear-gradient(180deg,#0B2038 0%, #102A43 55%, #143E8C 100%);
+    position:relative; overflow:hidden;
+    display:flex; flex-direction:column; justify-content:flex-end;
+  }
+  #hero-canvas{ position:absolute; inset:0; z-index:1; }
+  #hero-canvas canvas{ display:block; width:100% !important; height:100% !important; }
+  .hero-vignette{
+    position:absolute; inset:0; z-index:2; pointer-events:none;
+    background:radial-gradient(ellipse 80% 60% at 50% 100%, rgba(11,32,56,0.05), rgba(11,32,56,0.85) 90%);
+  }
+  .hero-inner{
+    position:relative; z-index:3;
+    max-width:var(--maxw); margin:0 auto; width:100%;
+    padding:0 6vw 4.6rem;
+    color:var(--paper);
+  }
+  .hero-inner .eyebrow{ color:var(--sol); margin-bottom:1.4rem; }
+  .hero-inner h1{
+    font-size:clamp(2.3rem,5.6vw,4.4rem);
+    max-width:14ch;
+    color:#fff;
+    margin-bottom:1.4rem;
+  }
+  .hero-inner h1 em{ font-style:italic; color:var(--sol); font-weight:500; }
+  .hero-inner p.lead{
+    max-width:46ch; font-size:1.05rem; line-height:1.6;
+    color:rgba(250,245,234,0.82); margin-bottom:2.1rem;
+  }
+  .hero-cta{ display:flex; gap:0.9rem; flex-wrap:wrap; margin-bottom:3rem; }
+  .btn{
+    font-family:'Manrope',sans-serif; font-weight:700; font-size:0.92rem;
+    padding:0.85rem 1.5rem; border-radius:10px; text-decoration:none;
+    display:inline-flex; align-items:center; gap:0.5rem; cursor:pointer; border:none;
+    transition:transform .2s ease, box-shadow .2s ease, background .2s ease;
+  }
+  .btn-primary{ background:var(--coral); color:#1a0e0a; }
+  .btn-primary:hover{ transform:translateY(-2px); box-shadow:0 10px 24px rgba(255,107,87,0.35); }
+  .btn-ghost{ background:rgba(255,255,255,0.08); color:#fff; border:1px solid rgba(255,255,255,0.3); }
+  .btn-ghost:hover{ background:rgba(255,255,255,0.16); transform:translateY(-2px); }
+
+  .hero-stats{
+    display:grid; grid-template-columns:repeat(4,1fr);
+    border-top:1px solid rgba(255,255,255,0.18);
+    padding-top:1.4rem; gap:1.2rem;
+  }
+  .hero-stats div{ display:flex; flex-direction:column; gap:0.25rem; }
+  .hero-stats strong{ font-family:'Fraunces',serif; font-size:clamp(1.3rem,2vw,1.9rem); color:#fff; font-weight:600; }
+  .hero-stats span{ font-family:'IBM Plex Mono',monospace; font-size:0.68rem; letter-spacing:0.05em; color:rgba(250,245,234,0.6); text-transform:uppercase; }
+  @media (max-width:760px){
+    .hero-stats{ grid-template-columns:repeat(2,1fr); row-gap:1.6rem; }
+  }
+  .scrollcue{
+    position:absolute; bottom:1.2rem; right:6vw; z-index:3;
+    font-family:'IBM Plex Mono',monospace; font-size:0.65rem; color:rgba(250,245,234,0.5);
+    display:flex; align-items:center; gap:0.5rem; letter-spacing:0.08em;
+  }
+  .scrollcue .line{ width:1px; height:28px; background:linear-gradient(180deg,rgba(255,255,255,0.7),transparent); animation:cue 1.8s ease-in-out infinite; }
+  @keyframes cue{ 0%,100%{ transform:scaleY(1); opacity:.7;} 50%{ transform:scaleY(.4); opacity:.3;} }
+
+  /* ===================== GENERIC SECTION HEAD ===================== */
+  .sec-head{ max-width:640px; margin-bottom:3rem; }
+  .sec-head .eyebrow{ margin-bottom:1rem; }
+  .sec-head h2{ font-size:clamp(1.9rem,3.4vw,2.7rem); margin-bottom:1rem; color:var(--ink); }
+  .sec-head p{ color:var(--ink-soft); font-size:1.02rem; line-height:1.65; }
+
+  section.pad{ padding:6.5rem 0; }
+  .band-paper{ background:var(--paper); }
+  .band-dim{ background:var(--paper-dim); }
+  .band-ink{ background:var(--ink); color:var(--paper); }
+
+  /* ===================== APOSTILAS ===================== */
+  .book-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:1.8rem;
+    perspective:1400px;
+  }
+  @media (max-width:880px){ .book-grid{ grid-template-columns:1fr; } }
+
+  .book-card{
+    background:#fff; border:1px solid var(--line); border-radius:var(--radius);
+    padding:1.9rem 1.7rem 2.1rem; position:relative;
+    transform-style:preserve-3d; transition:transform .35s ease, box-shadow .35s ease;
+    box-shadow:0 1px 2px rgba(16,42,67,0.06);
+  }
+  .book-card:hover{
+    transform:rotateY(-6deg) rotateX(3deg) translateY(-6px);
+    box-shadow:18px 22px 40px -18px rgba(16,42,67,0.35);
+  }
+  .book-spine{
+    width:46px; height:62px; border-radius:5px 8px 8px 5px;
+    margin-bottom:1.3rem; position:relative; overflow:hidden;
+    box-shadow:inset -6px 0 10px -4px rgba(0,0,0,0.35);
+  }
+  .book-spine::after{
+    content:""; position:absolute; left:7px; top:0; bottom:0; width:1px;
+    background:rgba(255,255,255,0.45);
+  }
+  .b1 .book-spine{ background:linear-gradient(135deg,var(--azul-rio),var(--azul-rio-d)); }
+  .b2 .book-spine{ background:linear-gradient(135deg,var(--coral),#C84026); }
+  .b3 .book-spine{ background:linear-gradient(135deg,var(--sol),#C97E15); }
+
+  .book-card .tag{
+    font-family:'IBM Plex Mono',monospace; font-size:0.65rem; letter-spacing:0.07em;
+    text-transform:uppercase; color:var(--ink-soft); display:block; margin-bottom:0.5rem;
+  }
+  .book-card h3{ font-size:1.28rem; margin-bottom:0.7rem; }
+  .book-card p{ color:var(--ink-soft); font-size:0.92rem; line-height:1.6; margin-bottom:1rem; }
+  .book-card .meta{
+    display:flex; gap:0.5rem; flex-wrap:wrap; border-top:1px dashed var(--line); padding-top:0.9rem;
+  }
+  .book-card .meta span{
+    font-family:'IBM Plex Mono',monospace; font-size:0.64rem; background:var(--paper-dim);
+    padding:0.28rem 0.55rem; border-radius:30px; color:var(--ink-soft);
+  }
+
+  .library-strip{
+    margin-top:3rem; display:flex; align-items:center; justify-content:space-between; gap:2rem;
+    padding:1.6rem 1.8rem; border-radius:var(--radius); background:var(--ink); color:var(--paper);
+    flex-wrap:wrap;
+  }
+  .library-strip p{ font-size:0.95rem; color:rgba(250,245,234,0.82); max-width:60ch; }
+  .library-strip strong{ color:var(--sol); }
+
+  /* ===================== INVESTIMENTOS ===================== */
+  .invest-grid{ display:grid; grid-template-columns:1.1fr 0.9fr; gap:3.5rem; align-items:start; }
+  @media (max-width:900px){ .invest-grid{ grid-template-columns:1fr; gap:2.5rem; } }
+
+  .chart-card{
+    background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:2rem 2rem 1.4rem;
+  }
+  .chart-card .chart-head{ display:flex; justify-content:space-between; align-items:baseline; margin-bottom:1.6rem; flex-wrap:wrap; gap:0.5rem;}
+  .chart-card .chart-head h4{ font-family:'Fraunces',serif; font-size:1.1rem; font-weight:600; }
+  .chart-card .chart-head span{ font-family:'IBM Plex Mono',monospace; font-size:0.68rem; color:var(--ink-soft); }
+
+  .bars{ display:flex; align-items:flex-end; gap:2.4rem; height:230px; padding:0 0.5rem; }
+  .bar-col{ display:flex; flex-direction:column; align-items:center; justify-content:flex-end; flex:1; height:100%; }
+  .bar-col .val{ font-family:'IBM Plex Mono',monospace; font-size:0.78rem; margin-bottom:0.5rem; color:var(--ink); font-weight:600; }
+  .bar-col .bar{
+    width:100%; max-width:64px; border-radius:8px 8px 3px 3px; height:0%;
+    background:linear-gradient(180deg,var(--azul-rio),var(--azul-rio-d));
+    transition:height 1.1s cubic-bezier(.16,1,.3,1);
+  }
+  .bar-col.current .bar{ background:linear-gradient(180deg,var(--sol),#C97E15); }
+  .bar-col .yr{ margin-top:0.7rem; font-family:'IBM Plex Mono',monospace; font-size:0.72rem; color:var(--ink-soft); }
+  .chart-card.in .bar{ height:var(--h); }
+
+  .chart-foot{ margin-top:1.4rem; border-top:1px solid var(--line); padding-top:1rem; font-size:0.85rem; color:var(--ink-soft); line-height:1.55; }
+
+  .invest-list{ display:flex; flex-direction:column; gap:1.4rem; }
+  .invest-item{ display:flex; gap:1.1rem; align-items:flex-start; }
+  .invest-item .num{
+    font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:0.95rem; color:#fff;
+    background:var(--coral); width:42px; height:42px; min-width:42px; border-radius:10px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .invest-item h5{ font-size:1.02rem; margin-bottom:0.3rem; font-weight:700; }
+  .invest-item p{ color:var(--ink-soft); font-size:0.88rem; line-height:1.55; }
+
+  /* ===================== EVENTOS (timeline) ===================== */
+  .timeline{ position:relative; padding-left:2.4rem; }
+  .timeline::before{
+    content:""; position:absolute; left:6px; top:6px; bottom:6px; width:2px;
+    background:linear-gradient(180deg,var(--azul-rio),var(--sol));
+  }
+  .tl-item{ position:relative; padding-bottom:2.6rem; }
+  .tl-item:last-child{ padding-bottom:0; }
+  .tl-item::before{
+    content:""; position:absolute; left:-2.4rem; top:0.25rem; width:14px; height:14px;
+    border-radius:50%; background:var(--paper); border:3px solid var(--azul-rio);
+  }
+  .tl-item.alt::before{ border-color:var(--coral); }
+  .tl-item .when{ font-family:'IBM Plex Mono',monospace; font-size:0.72rem; letter-spacing:0.05em; color:var(--azul-rio-d); text-transform:uppercase; margin-bottom:0.4rem; display:block; }
+  .tl-item h4{ font-family:'Fraunces',serif; font-size:1.18rem; font-weight:600; margin-bottom:0.45rem; }
+  .tl-item p{ color:var(--ink-soft); font-size:0.92rem; line-height:1.6; max-width:60ch; }
+
+  /* ===================== PROGRAMAS ===================== */
+  .prog-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:1.4rem; }
+  @media (max-width:960px){ .prog-grid{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:560px){ .prog-grid{ grid-template-columns:1fr; } }
+  .prog-card{
+    background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.12);
+    border-radius:var(--radius); padding:1.7rem 1.5rem; transition:border-color .25s ease, transform .25s ease;
+  }
+  .prog-card:hover{ border-color:var(--sol); transform:translateY(-4px); }
+  .prog-card .ico{ font-family:'IBM Plex Mono',monospace; color:var(--sol); font-size:0.7rem; letter-spacing:0.08em; margin-bottom:1rem; }
+  .prog-card h4{ font-family:'Fraunces',serif; font-size:1.08rem; margin-bottom:0.6rem; color:#fff; font-weight:600; }
+  .prog-card p{ font-size:0.86rem; color:rgba(250,245,234,0.68); line-height:1.55; }
+
+  /* ===================== SOBRE ===================== */
+  .about-grid{ display:grid; grid-template-columns:0.9fr 1.1fr; gap:3.5rem; align-items:start; }
+  @media (max-width:900px){ .about-grid{ grid-template-columns:1fr; gap:2.2rem; } }
+  .leader-card{
+    background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:1.8rem;
+    display:flex; flex-direction:column; gap:1rem; margin-bottom:1.4rem;
+  }
+  .leader-card .role{ font-family:'IBM Plex Mono',monospace; font-size:0.66rem; letter-spacing:0.07em; text-transform:uppercase; color:var(--azul-rio-d); }
+  .leader-card h4{ font-size:1.15rem; }
+  .leader-card p{ color:var(--ink-soft); font-size:0.9rem; line-height:1.6; }
+  .addr-card{
+    background:var(--paper-dim); border-radius:var(--radius); padding:1.6rem; font-size:0.9rem;
+    color:var(--ink-soft); line-height:1.7;
+  }
+  .addr-card strong{ color:var(--ink); display:block; margin-bottom:0.4rem; font-family:'Fraunces',serif; font-size:1.02rem; }
+
+  .mission-quote{
+    border-left:3px solid var(--coral); padding-left:1.4rem; margin-bottom:1.8rem;
+  }
+  .mission-quote p{ font-family:'Fraunces',serif; font-style:italic; font-size:1.25rem; color:var(--ink); line-height:1.5; }
+
+  /* ===================== FOOTER ===================== */
+  footer{ background:#0B2038; color:rgba(250,245,234,0.7); padding:3.6rem 0 2rem; }
+  .foot-grid{ display:grid; grid-template-columns:1.3fr 0.8fr 0.8fr 1fr; gap:2.4rem; margin-bottom:2.6rem; }
+  @media (max-width:880px){ .foot-grid{ grid-template-columns:1fr 1fr; } }
+  @media (max-width:560px){ .foot-grid{ grid-template-columns:1fr; } }
+  footer h5{ font-family:'IBM Plex Mono',monospace; font-size:0.68rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--sol); margin-bottom:1rem; }
+  footer .fbrand{ display:flex; align-items:center; gap:0.7rem; margin-bottom:1rem; }
+  footer .fbrand img{ width:32px; height:32px; }
+  footer .fbrand span{ font-family:'Fraunces',serif; font-weight:600; color:#fff; font-size:1rem; }
+  footer p{ font-size:0.85rem; line-height:1.7; }
+  footer ul{ list-style:none; display:flex; flex-direction:column; gap:0.6rem; }
+  footer a{ text-decoration:none; font-size:0.85rem; color:rgba(250,245,234,0.7); }
+  footer a:hover{ color:#fff; }
+  .foot-bottom{
+    border-top:1px solid rgba(255,255,255,0.12); padding-top:1.6rem;
+    display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap;
+    font-size:0.76rem; color:rgba(250,245,234,0.45);
+  }
+  .disclaimer{
+    background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.12);
+    border-radius:10px; padding:1rem 1.2rem; font-size:0.78rem; line-height:1.6;
+    color:rgba(250,245,234,0.6); margin-bottom:1.8rem;
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    .reveal{ transition:none; opacity:1; transform:none; }
+    .scrollcue .line{ animation:none; }
+  }
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <nav>
+    <a class="brand" href="#hero">
+      <img src="https://en.wikipedia.org/wiki/Special:FilePath/Bras%C3%A3o_da_cidade_do_Rio_de_Janeiro.svg" alt="Brasão da Cidade do Rio de Janeiro">
+      <span class="word"><span>SME · Rio</span><span>Secretaria Municipal de Educação</span></span>
+    </a>
+    <div class="navlinks">
+      <a href="#apostilas">Apostilas</a>
+      <a href="#investimentos">Investimentos</a>
+      <a href="#eventos">Eventos</a>
+      <a href="#programas">Programas</a>
+      <a href="#sobre">Sobre</a>
+    </div>
+    <a class="navcta" href="#contato">Fale com a SME</a>
+    <button class="navtoggle" aria-label="menu">☰</button>
+  </nav>
+</header>
+
+<!-- ===================== HERO ===================== -->
+<section id="hero">
+  <div id="hero-canvas"></div>
+  <div class="hero-vignette"></div>
+  <div class="hero-inner">
+    <p class="eyebrow on-dark">Prefeitura do Rio de Janeiro — Secretaria Municipal de Educação</p>
+    <h1>Educação para a vida, em escala <em>carioca</em>.</h1>
+    <p class="lead">A SME comanda a maior rede municipal de ensino da América Latina: 1.557 escolas e mais de 650 mil estudantes, da Educação Infantil à Educação de Jovens e Adultos, com aprendizagem na idade certa como meta central.</p>
+    <div class="hero-cta">
+      <a href="#apostilas" class="btn btn-primary">Conhecer as apostilas</a>
+      <a href="#investimentos" class="btn btn-ghost">Ver o orçamento 2025</a>
+    </div>
+    <div class="hero-stats">
+      <div><strong>1.557</strong><span>Escolas municipais</span></div>
+      <div><strong>650 mil+</strong><span>Estudantes atendidos</span></div>
+      <div><strong>R$ 10,6 bi</strong><span>Orçamento aprovado · 2025</span></div>
+      <div><strong>200+</strong><span>Escolas em tempo integral (GET)</span></div>
+    </div>
+  </div>
+  <div class="scrollcue"><span class="line"></span>role</div>
+</section>
+
+<!-- ===================== APOSTILAS ===================== -->
+<section class="pad band-paper" id="apostilas">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">Material didático</p>
+      <h2>As apostilas que chegam a cada sala de aula</h2>
+      <p>Os cadernos e plataformas digitais usados todos os dias pela Rede são produzidos por professores da própria SME, em parceria com a MultiRio, e organizados para acompanhar a realidade carioca em cada componente curricular.</p>
+    </div>
+
+    <div class="book-grid">
+      <article class="book-card b1 reveal">
+        <div class="book-spine"></div>
+        <span class="tag">Impresso · Digital</span>
+        <h3>Material Rioeduca</h3>
+        <p>Livro didático próprio da Rede Pública Municipal, em volume único anual, oferecido do 1º ao 9º ano com atividades contextualizadas e voltadas para a realidade da cidade.</p>
+        <div class="meta"><span>1º ao 9º ano</span><span>Todos os componentes</span></div>
+      </article>
+
+      <article class="book-card b2 reveal">
+        <div class="book-spine"></div>
+        <span class="tag">Plataforma digital</span>
+        <h3>Rioeducopédia</h3>
+        <p>Ambiente virtual desenvolvido com a MultiRio, com trilhas autoinstrucionais organizadas por ano, componente curricular e bimestre — acessível pelo app Rioeduca em Casa.</p>
+        <div class="meta"><span>Ensino remoto</span><span>App Rioeduca</span></div>
+      </article>
+
+      <article class="book-card b3 reveal">
+        <div class="book-spine"></div>
+        <span class="tag">Reforço pedagógico</span>
+        <h3>Cadernos do Reforço Rio</h3>
+        <p>Material específico para estudantes com déficit de aprendizagem, com formação dedicada a professores e estagiários, sustentado por convênios com Estado, União e sociedade civil.</p>
+        <div class="meta"><span>Reforço escolar</span><span>Formação docente</span></div>
+      </article>
+    </div>
+
+    <div class="library-strip reveal">
+      <p><strong>Bibliotecas Escolares Municipais</strong> recebem doações de livros de literatura da população para ampliar o acervo de leitura à disposição de estudantes e da comunidade escolar.</p>
+      <a href="#contato" class="btn btn-ghost" style="white-space:nowrap;">Saber como doar</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== INVESTIMENTOS ===================== -->
+<section class="pad band-dim" id="investimentos">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">Orçamento e prioridades</p>
+      <h2>A maior pasta orçamentária da cidade</h2>
+      <p>Pelo segundo ano consecutivo, a Educação recebeu a maior dotação entre as secretarias municipais — recurso direcionado, sobretudo, à contratação de professores e à expansão das creches.</p>
+    </div>
+
+    <div class="invest-grid">
+      <div class="chart-card reveal" id="chartCard">
+        <div class="chart-head">
+          <h4>Orçamento da SME por ano</h4>
+          <span>Lei Orçamentária Anual · R$ bilhões</span>
+        </div>
+        <div class="bars">
+          <div class="bar-col">
+            <span class="val">R$ 9,4 bi</span>
+            <div class="bar" style="--h:67%;"></div>
+            <span class="yr">2024</span>
+          </div>
+          <div class="bar-col current">
+            <span class="val">R$ 10,6 bi</span>
+            <div class="bar" style="--h:80%;"></div>
+            <span class="yr">2025</span>
+          </div>
+        </div>
+        <div class="chart-foot">Em 2025 a LOA da cidade reservou R$ 10,6 bilhões à Educação — alta de cerca de 10% sobre 2024 — confirmando a pasta como a de maior orçamento entre todas as secretarias municipais.</div>
+      </div>
+
+      <div class="invest-list">
+        <div class="invest-item reveal">
+          <div class="num">01</div>
+          <div><h5>Folha de pessoal em expansão</h5><p>Recursos para pagamento de pessoal saltam de R$ 7,7 bi para R$ 8,7 bi, sustentando a contratação de cerca de 2 mil novos professores somados aos 3 mil já efetivados.</p></div>
+        </div>
+        <div class="invest-item reveal">
+          <div class="num">02</div>
+          <div><h5>Expansão de creches</h5><p>Construção e ampliação de unidades na Vila Vintém, na Fumacê e no Parque Oeste, parte da meta de criar 25 mil novas vagas na primeira infância.</p></div>
+        </div>
+        <div class="invest-item reveal">
+          <div class="num">03</div>
+          <div><h5>Conteúdo digital via MultiRio</h5><p>R$ 21,6 milhões direcionados à produção de conteúdos digitais, com a empresa pública concentrando esforços nas plataformas on-line da Rede.</p></div>
+        </div>
+        <div class="invest-item reveal">
+          <div class="num">04</div>
+          <div><h5>Aquisições estruturais</h5><p>Recursos para uniformes, kits escolares e mobiliário garantem a operação diária das 1.557 unidades da Rede.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== EVENTOS ===================== -->
+<section class="pad band-paper" id="eventos">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">Agenda institucional</p>
+      <h2>Marcos do calendário da Rede</h2>
+      <p>Da abertura do ano letivo às formações de professores, a agenda da SME organiza a vida escolar de quase 1,6 mil unidades ao longo do ano.</p>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-item reveal">
+        <span class="when">Fevereiro · Início do ano letivo</span>
+        <h4>Abertura para mais de 650 mil estudantes</h4>
+        <p>A Rede dá início ao ano letivo nas 1.557 escolas municipais, mantendo, pelo terceiro ano consecutivo, a proibição total do uso de celulares nas unidades — iniciativa pioneira entre as capitais brasileiras.</p>
+      </div>
+      <div class="tl-item alt reveal">
+        <span class="when">Período de inscrição · Carioca Digital</span>
+        <h4>Matrícula na Rede Municipal</h4>
+        <p>Famílias solicitam vagas para Educação Infantil, Ensino Fundamental, EJA e Educação Especial pelo portal Carioca Digital, com orientações específicas para transferências.</p>
+      </div>
+      <div class="tl-item reveal">
+        <span class="when">Edital anual</span>
+        <h4>Jovem Cidadão Carioca</h4>
+        <p>Programa que conecta jovens da Rede a oportunidades de formação e renda, parte da agenda de proteção social conduzida em conjunto com a SME.</p>
+      </div>
+      <div class="tl-item alt reveal">
+        <span class="when">Ao longo do ano</span>
+        <h4>Formação continuada de professores</h4>
+        <p>Encontros pedagógicos e processos seletivos simplificados garantem reposição de professores, agentes de educação infantil e agentes de apoio à educação especial nas Coordenadorias Regionais.</p>
+      </div>
+      <div class="tl-item reveal">
+        <span class="when">Liderança nacional</span>
+        <h4>Rio à frente do CONSEC</h4>
+        <p>A SME assumiu a presidência do Conselho Nacional de Secretários de Educação de Capitais, levando à articulação entre redes o modelo carioca de recuperação da aprendizagem pós-pandemia.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PROGRAMAS ===================== -->
+<section class="pad band-ink" id="programas">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow on-dark">Programas e resultados</p>
+      <h2 style="color:#fff;">O que sustenta a maior rede do país</h2>
+      <p style="color:rgba(250,245,234,0.72);">Iniciativas de longo prazo, construídas ao longo de sucessivas gestões, sustentam o avanço da Rede nos indicadores nacionais de aprendizagem.</p>
+    </div>
+
+    <div class="prog-grid">
+      <div class="prog-card reveal">
+        <span class="ico">TEMPO INTEGRAL</span>
+        <h4>Ginásio Educacional Tecnológico</h4>
+        <p>Modelo de ensino em tempo integral já presente em mais de 200 escolas, combinando tecnologia e ampliação da jornada dos estudantes.</p>
+      </div>
+      <div class="prog-card reveal">
+        <span class="ico">SALA DE AULA</span>
+        <h4>Escolas sem celular</h4>
+        <p>Política pioneira entre as capitais, hoje em seu terceiro ano de vigência e referência para a legislação federal sobre o tema.</p>
+      </div>
+      <div class="prog-card reveal">
+        <span class="ico">INDICADORES</span>
+        <h4>Avanço no Ideb</h4>
+        <p>O Rio foi a capital que mais avançou no índice de desenvolvimento da educação básica no ciclo de avaliação mais recente.</p>
+      </div>
+      <div class="prog-card reveal">
+        <span class="ico">PRIMEIRA INFÂNCIA</span>
+        <h4>25 mil vagas em creches</h4>
+        <p>Meta de expansão de vagas na Educação Infantil, com novas unidades em obras em diferentes regiões da cidade.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SOBRE ===================== -->
+<section class="pad band-paper" id="sobre">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="reveal">
+        <p class="eyebrow">Sobre a secretaria</p>
+        <h2 style="font-size:clamp(1.9rem,3.4vw,2.5rem); margin:1rem 0 1.6rem;">Quem conduz a política educacional da cidade</h2>
+        <div class="mission-quote">
+          <p>Educação para a vida, com aprendizagem na idade certa para todos os estudantes.</p>
+        </div>
+        <p style="color:var(--ink-soft); font-size:0.95rem; line-height:1.7;">A SME elabora a política educacional do município, coordena sua implantação e avalia resultados em três etapas: Educação Infantil (6 meses a 5 anos), Ensino Fundamental (1º ao 9º ano) e Educação de Jovens e Adultos — com a meta de ser referência nacional na redução das desigualdades de aprendizagem.</p>
+      </div>
+
+      <div class="reveal">
+        <div class="leader-card">
+          <span class="role">Secretário Municipal de Educação</span>
+          <h4>Hugo Nepomuceno</h4>
+          <p>Pedagogo e historiador, ex-aluno e professor da Rede Municipal há mais de duas décadas. Passou por funções como diretor escolar, coordenador regional e subsecretário antes de assumir a pasta — período em que liderou a criação de novas vagas em creches e o avanço do programa de segurança escolar.</p>
+        </div>
+        <div class="leader-card">
+          <span class="role">Prefeito do Rio de Janeiro</span>
+          <h4>Eduardo Cavaliere</h4>
+          <p>À frente da Prefeitura desde março de 2026, mantém a Educação como a pasta de maior orçamento entre as secretarias municipais.</p>
+        </div>
+        <div class="addr-card">
+          <strong>Endereço da Secretaria</strong>
+          Rua Afonso Cavalcanti, 455 — 3º andar, Sala 301<br>
+          Cidade Nova, Rio de Janeiro — RJ<br>
+          CEP 20.211-110
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONTATO / FOOTER ===================== -->
+<footer id="contato">
+  <div class="wrap">
+    <div class="disclaimer reveal">
+      Este é um site conceitual, construído como demonstração institucional a partir de dados públicos sobre a SME-Rio. Não é o canal oficial da Prefeitura. Para serviços reais — matrícula, editais e materiais — utilize <strong style="color:#fff;">educacao.prefeitura.rio</strong> e o portal <strong style="color:#fff;">carioca.rio</strong>.
+    </div>
+
+    <div class="foot-grid">
+      <div>
+        <div class="fbrand">
+          <img src="https://en.wikipedia.org/wiki/Special:FilePath/Bras%C3%A3o_da_cidade_do_Rio_de_Janeiro.svg" alt="Brasão da Cidade do Rio de Janeiro">
+          <span>Secretaria Municipal de Educação</span>
+        </div>
+        <p>Prefeitura da Cidade do Rio de Janeiro — a maior rede de ensino municipal da América Latina.</p>
+      </div>
+      <div>
+        <h5>Navegação</h5>
+        <ul>
+          <li><a href="#apostilas">Apostilas</a></li>
+          <li><a href="#investimentos">Investimentos</a></li>
+          <li><a href="#eventos">Eventos</a></li>
+          <li><a href="#programas">Programas</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Institucional</h5>
+        <ul>
+          <li><a href="#sobre">A Secretaria</a></li>
+          <li><a href="#sobre">Liderança</a></li>
+          <li><a href="#hero">Início</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Endereço</h5>
+        <p>Rua Afonso Cavalcanti, 455 — 3º andar<br>Cidade Nova, Rio de Janeiro — RJ<br>CEP 20.211-110</p>
+      </div>
+    </div>
+
+    <div class="foot-bottom">
+      <span>© 2026 — Conteúdo conceitual baseado em informações públicas da SME-Rio.</span>
+      <span>Protótipo de engenharia front-end · three.js · sem rastreamento</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* ---------------------------------------------------------
+   HEADER state on scroll
+--------------------------------------------------------- */
+const header = document.getElementById('siteHeader');
+const heroEl = document.getElementById('hero');
+function onScroll(){
+  const heroH = heroEl.offsetHeight;
+  header.classList.toggle('dark', window.scrollY < heroH - 80);
+}
+window.addEventListener('scroll', onScroll, { passive:true });
+onScroll();
+
+/* ---------------------------------------------------------
+   REVEAL ON SCROLL
+--------------------------------------------------------- */
+const revealEls = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+}, { threshold:0.15 });
+revealEls.forEach(el=>io.observe(el));
+
+/* chart bars animate by toggling parent class so CSS var --h applies */
+const chartCard = document.getElementById('chartCard');
+const chartIO = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ chartCard.classList.add('in'); chartIO.unobserve(e.target); } });
+}, { threshold:0.4 });
+chartIO.observe(chartCard);
+
+/* ---------------------------------------------------------
+   THREE.JS HERO — "skyline de páginas"
+   Low-poly mountain silhouette built from stacked book-page
+   slabs (Corcovado/Pão de Açúcar inspired), gold rim light,
+   drifting particles, gentle parallax on scroll/mouse.
+--------------------------------------------------------- */
+(function(){
+  const mount = document.getElementById('hero-canvas');
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!window.THREE){ return; }
+
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.FogExp2(0x0B2038, 0.028);
+
+  const camera = new THREE.PerspectiveCamera(42, mount.clientWidth/mount.clientHeight, 0.1, 100);
+  camera.position.set(0, 2.2, 11);
+
+  let renderer;
+  try{
+    renderer = new THREE.WebGLRenderer({ antialias:true, alpha:true });
+  }catch(e){ return; }
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(mount.clientWidth, mount.clientHeight);
+  mount.appendChild(renderer.domElement);
+
+  // lights
+  scene.add(new THREE.AmbientLight(0x335577, 0.9));
+  const rim = new THREE.DirectionalLight(0xF2A93B, 1.5);
+  rim.position.set(-6, 6, 4);
+  scene.add(rim);
+  const fill = new THREE.DirectionalLight(0x2D6CDF, 0.6);
+  fill.position.set(5, 2, -4);
+  scene.add(fill);
+
+  const peaksGroup = new THREE.Group();
+  scene.add(peaksGroup);
+
+  // build a mountain range from stacked "page" slabs of varying height
+  const peakCount = 13;
+  const peakHeights = [1.2,2.4,3.6,2.0,4.4,3.0,5.2,3.4,2.6,4.0,2.2,1.6,1.0];
+  const colorA = new THREE.Color(0x14365E);
+  const colorB = new THREE.Color(0x1F5FD1);
+
+  for(let i=0;i<peakCount;i++){
+    const h = peakHeights[i % peakHeights.length] * (0.85 + Math.random()*0.3);
+    const w = 0.95;
+    const depth = 0.55;
+    const geo = new THREE.BoxGeometry(w, h, depth);
+    const t = i/peakCount;
+    const col = colorA.clone().lerp(colorB, 0.3 + 0.5*Math.sin(t*Math.PI));
+    const mat = new THREE.MeshStandardMaterial({ color: col, roughness:0.55, metalness:0.15, emissive:0x0B2038, emissiveIntensity:0.3 });
+    const slab = new THREE.Mesh(geo, mat);
+    const x = (i - (peakCount-1)/2) * 0.78;
+    slab.position.set(x, h/2 - 2.1, -1.5 + Math.sin(i*0.7)*0.4);
+    slab.rotation.y = (Math.random()-0.5)*0.08;
+    slab.rotation.z = (Math.random()-0.5)*0.02;
+    peaksGroup.add(slab);
+
+    // thin gold "page edge" sliver on top of each slab
+    const edgeGeo = new THREE.BoxGeometry(w*1.02, 0.04, depth*1.05);
+    const edgeMat = new THREE.MeshStandardMaterial({ color:0xF2A93B, emissive:0xF2A93B, emissiveIntensity:0.5, roughness:0.4 });
+    const edge = new THREE.Mesh(edgeGeo, edgeMat);
+    edge.position.set(slab.position.x, h - 2.1, slab.position.z);
+    peaksGroup.add(edge);
+  }
+
+  // floating knowledge particles (icosahedrons)
+  const particles = [];
+  const pGeo = new THREE.IcosahedronGeometry(0.07, 0);
+  for(let i=0;i<46;i++){
+    const isGold = Math.random() > 0.6;
+    const pMat = new THREE.MeshStandardMaterial({
+      color: isGold ? 0xF2A93B : 0x9FC2FF,
+      emissive: isGold ? 0xF2A93B : 0x2D6CDF,
+      emissiveIntensity:0.6, roughness:0.4
+    });
+    const p = new THREE.Mesh(pGeo, pMat);
+    p.position.set((Math.random()-0.5)*12, Math.random()*6-1.5, (Math.random()-0.5)*8 - 1);
+    p.userData.speed = 0.15 + Math.random()*0.25;
+    p.userData.drift = Math.random()*Math.PI*2;
+    scene.add(p);
+    particles.push(p);
+  }
+
+  let mouseX = 0, mouseY = 0;
+  window.addEventListener('mousemove', (e)=>{
+    mouseX = (e.clientX / window.innerWidth - 0.5);
+    mouseY = (e.clientY / window.innerHeight - 0.5);
+  });
+
+  let scrollT = 0;
+  window.addEventListener('scroll', ()=>{
+    scrollT = Math.min(window.scrollY / (heroEl.offsetHeight || 1), 1);
+  }, { passive:true });
+
+  function resize(){
+    const w = mount.clientWidth, h = mount.clientHeight;
+    camera.aspect = w/h;
+    camera.updateProjectionMatrix();
+    renderer.setSize(w,h);
+  }
+  window.addEventListener('resize', resize);
+
+  const clock = new THREE.Clock();
+  function tick(){
+    const dt = clock.getDelta();
+    const t = clock.elapsedTime;
+
+    if(!prefersReduced){
+      peaksGroup.rotation.y = Math.sin(t*0.08)*0.06 + mouseX*0.25;
+      peaksGroup.position.y = -scrollT*1.4;
+      camera.position.x += ((mouseX*1.2) - camera.position.x) * 0.02;
+      camera.position.y += ((2.2 - mouseY*0.8 - scrollT*1.5) - camera.position.y) * 0.02;
+      camera.lookAt(0, -0.4, 0);
+
+      particles.forEach(p=>{
+        p.position.y += Math.sin(t*p.userData.speed + p.userData.drift)*0.0015 + 0.0009;
+        if(p.position.y > 4.5) p.position.y = -2;
+        p.rotation.x += dt*0.3;
+        p.rotation.y += dt*0.2;
+      });
+    }
+
+    renderer.render(scene, camera);
+    requestAnimationFrame(tick);
+  }
+  tick();
+})();
+</script>
+</body>
+</html>
